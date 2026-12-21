@@ -1,52 +1,37 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Usuario",
-  "description": "Esquema de un usuario registrado en el kiosco digital (lectores y administradores)",
   "type": "object",
   "properties": {
     "id_usuario": {
-      "description": "Identificador único del usuario",
-      "type": "string",
-      "pattern": "^U[0-9]{5}[A-Z]$"
+      "type": "string"
     },
     "nombre": {
-      "description": "Nombre completo del usuario",
-      "type": "string",
-      "minLength": 1
+      "type": "string"
     },
     "email": {
-      "description": "Dirección de correo electrónico única del usuario",
       "type": "string",
       "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$"
     },
     "edad": {
-      "description": "Edad del usuario (opcional)",
       "type": "integer",
       "minimum": 1,
       "maximum": 130
     },
     "pais": {
-      "description": "Código de país del usuario según ISO 3166-1 alpha-2 (ej. ES, MX)",
+      "description": "Pais por codigo ISO",
       "type": "string",
       "pattern": "^[A-Z]{2}$"
     },
-    "rol": {
-      "description": "Rol de permisos dentro de la plataforma",
-      "type": "string",
-      "enum": ["usuario", "admin"]
-    },
     "estado_cuenta": {
-      "description": "Estado actual de la cuenta",
       "type": "string",
       "enum": ["activo", "baneado"]
     },
     "fecha_registro": {
-      "description": "Fecha y hora de alta de la cuenta (ISO 8601)",
       "type": "string",
       "format": "date-time"
     },
     "suscripciones": {
-      "description": "Lista opcional de identificadores de suscripciones asociadas al usuario",
       "type": "array",
       "items": {
         "type": "string",
@@ -60,7 +45,6 @@
     "nombre",
     "email",
     "pais",
-    "rol",
     "estado_cuenta",
     "fecha_registro"
   ],
