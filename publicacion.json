@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Publicacion",
-  "description": "Esquema de una publicación del catálogo en el kiosco digital",
+  "description": "Esquema de una publicación en el kiosco digital",
   "type": "object",
   "properties": {
     "id_publicacion": {
