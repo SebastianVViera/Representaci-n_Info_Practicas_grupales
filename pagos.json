@@ -1,41 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Pago",
-  "description": "Esquema de una transacción de pago asociada a una suscripción",
+  "description": "Pago de suscripciones",
   "type": "object",
   "properties": {
     "id_pago": {
-      "description": "Identificador único de la transacción de pago",
       "type": "string",
       "pattern": "^PAY-[0-9]{6}$"
     },
     "id_suscripcion": {
-      "description": "Identificador de la suscripción abonada",
       "type": "string",
       "pattern": "^[a-zA-Z0-9]{4}$"
     },
     "id_usuario": {
-      "description": "Identificador del usuario pagador",
       "type": "string",
-      "pattern": "^U[0-9]{5}[A-Z]$"
     },
     "importe": {
-      "description": "Cantidad abonada en la transacción (máximo 2 decimales)",
       "type": "number",
       "exclusiveMinimum": 0
     },
     "moneda": {
-      "description": "Código de divisa ISO 4217 (ej. EUR, USD)",
+      "description": "moneda usada ISO",
       "type": "string",
       "pattern": "^[A-Z]{3}$"
     },
-    "metodo_pago": {
-      "description": "Medio de pago utilizado (sin datos bancarios sensibles)",
-      "type": "string",
-      "enum": ["tarjeta", "paypal", "bizum", "transferencia"]
-    },
     "referencia_transaccion": {
-      "description": "Token o referencia opcional devuelta por la pasarela externa",
+      "description": "Token o referencia de la pasarela externa",
       "type": "string",
       "minLength": 1
     },
@@ -45,7 +35,6 @@
       "enum": ["pendiente", "completado", "fallido", "reembolsado"]
     },
     "fecha_pago": {
-      "description": "Fecha y hora de procesamiento del pago (ISO 8601)",
       "type": "string",
       "format": "date-time"
     }
@@ -56,7 +45,6 @@
     "id_usuario",
     "importe",
     "moneda",
-    "metodo_pago",
     "estado_pago",
     "fecha_pago"
   ],
