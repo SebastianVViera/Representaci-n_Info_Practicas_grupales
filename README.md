@@ -1,1 +1,1 @@
-# Representaci-n_Info_Practicas_grupales
+# Representacion_Info_Practicas_grupales
