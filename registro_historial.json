@@ -1,21 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "RegistroHistorial",
-  "description": "Entrada individual del historial de consultas, descargas y compras de un usuario en el kiosco digital",
+  "description": "Historial de actividades del usuario",
   "type": "object",
   "properties": {
     "id_registro": {
-      "description": "Identificador único del registro en el historial",
       "type": "string",
       "pattern": "^HIS-[0-9]{6}$"
     },
     "id_usuario": {
-      "description": "Identificador del usuario propietario del historial",
-      "type": "string",
-      "pattern": "^U[0-9]{5}[A-Z]$"
+      "type": "string"
     },
     "tipo_accion": {
-      "description": "Tipo de evento registrado",
       "type": "string",
       "enum": [
         "consulta",
@@ -27,32 +23,26 @@
       ]
     },
     "id_publicacion": {
-      "description": "Identificador de la publicación implicada (si procede)",
       "type": "string",
       "pattern": "^PUB-[0-9]{6}$"
     },
     "id_suscripcion": {
-      "description": "Identificador de la suscripción implicada (si procede)",
       "type": "string",
       "pattern": "^[a-zA-Z0-9]{4}$"
     },
     "id_pago": {
-      "description": "Identificador del pago asociado (si procede)",
       "type": "string",
       "pattern": "^PAY-[0-9]{6}$"
     },
     "fecha_hora": {
-      "description": "Fecha y hora exactas en que ocurrió la acción (ISO 8601)",
       "type": "string",
       "format": "date-time"
     },
     "importe": {
-      "description": "Importe económico asociado a la acción, si lo hay",
       "type": "number",
       "minimum": 0
     },
     "moneda": {
-      "description": "Código de divisa ISO 4217 (ej. EUR, USD)",
       "type": "string",
       "pattern": "^[A-Z]{3}$"
     }
@@ -62,55 +52,6 @@
     "id_usuario",
     "tipo_accion",
     "fecha_hora"
-  ],
-  "dependentRequired": {
-    "importe": ["moneda"],
-    "moneda": ["importe"]
-  },
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "tipo_accion": {
-            "enum": ["consulta", "descarga", "compra_publicacion"]
-          }
-        },
-        "required": ["tipo_accion"]
-      },
-      "then": {
-        "required": ["id_publicacion"]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "tipo_accion": {
-            "enum": [
-              "contratacion_suscripcion",
-              "pago_suscripcion",
-              "cancelacion_suscripcion"
-            ]
-          }
-        },
-        "required": ["tipo_accion"]
-      },
-      "then": {
-        "required": ["id_suscripcion"]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "tipo_accion": {
-            "enum": ["compra_publicacion", "pago_suscripcion"]
-          }
-        },
-        "required": ["tipo_accion"]
-      },
-      "then": {
-        "required": ["id_pago", "importe", "moneda"]
-      }
-    }
   ],
   "additionalProperties": false
 }
