@@ -4,115 +4,77 @@
   "description": "Esquema de una publicación en el kiosco digital",
   "type": "object",
   "properties": {
-    "id_publicacion": {
-      "description": "Identificador único de la publicación",
-      "type": "string",
-      "pattern": "^PUB-[0-9]{6}$"
-    },
-    "tipo": {
-      "description": "Tipo de publicación según su periodicidad",
-      "type": "string",
-      "enum": [
-        "publicacion_diaria",
-        "publicacion_semanal",
-        "publicacion_mensual",
-        "publicacion_especial"
-      ]
-    },
-    "ficha": {
-      "description": "Metadatos descriptivos principales de la publicación",
-      "type": "object",
-      "properties": {
-        "titulo": {
-          "type": "string",
-          "minLength": 1
-        },
-        "editorial": {
-          "type": "string",
-          "minLength": 1
-        },
-        "autor": {
-          "type": "string",
-          "minLength": 1
-        },
-        "fecha_publicacion": {
-          "description": "Fecha editorial de publicación (YYYY-MM-DD)",
-          "type": "string",
-          "format": "date"
-        }
-      },
-      "required": ["titulo", "editorial", "autor", "fecha_publicacion"],
-      "additionalProperties": false
-    },
-    "paginas": {
-      "description": "Número total de páginas de la publicación",
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 999
-    },
-    "precio": {
-      "description": "Precio unitario de compra fuera de tarifa plana (máximo 2 decimales)",
-      "type": "number",
-      "minimum": 0,
-      "maximum": 50
-    },
-    "disponible_tarifa_plana": {
-      "description": "Indica si la publicación está incluida en la suscripción de tarifa plana",
-      "type": "boolean"
-    },
-    "temas": {
-      "description": "Lista opcional de temas que trata la publicación",
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "uniqueItems": true
-    },
-    "fecha_subida": {
-      "description": "Fecha de alta de la publicación en la plataforma (YYYY-MM-DD)",
-      "type": "string",
-      "format": "date"
-    },
-    "paises_disponibles": {
-      "description": "Códigos de país ISO 3166-1 alpha-2 donde la publicación está disponible",
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^[A-Z]{2}$"
-      },
-      "minItems": 1,
-      "uniqueItems": true
-    },
-    "descarga": {
-      "description": "Información de acceso y formato del archivo descargable",
-      "type": "object",
-      "properties": {
-        "url": {
-          "description": "URI del recurso binario descargable (relativa o absoluta)",
-          "type": "string",
-          "format": "uri-reference"
-        },
-        "formato": {
-          "description": "Formato del fichero disponible",
-          "type": "string",
-          "enum": ["PDF", "EPUB"]
-        }
-      },
+	  "ficha": {
+		"description": "Datos importantes de la publicación",
+		"type": "object",
+		"properties": {
+		  "titulo": {"type": "string"},
+		  "editorial": {"type": "string"},
+		  "autor": {"type": "string"},
+		  "fecha_publicacion": {"type": "string", "format": "date", "description": "Fecha de la salida al público del ejemplar"}
+		  },
+		  "required": ["titulo", "editorial", "autor", "fecha_publicacion"],
+		  "additionalProperties": false
+		  },
+		  
+	  "paginas": {"type": "integer", "minimum": 1, "maximum": 999},
+	  
+	  "precio": {"type": "number", "minimum": 0, "maximum": 50},
+	  
+	  "disponible_tarifa_plana": {"type": "boolean"},
+	  
+	  "temas": {
+		"description": "Lista de temas que trata la publicación (opcional)",
+		"type": "array",
+		"items": {"type": "string", "minLength": 1},
+		"uniqueItems": true
+		},
+		
+	  "fecha_subida": {
+		"description": "Fecha de la subida en la plataforma",
+		"type": "string",
+		"format": "date"
+		},
+	  
+	  "paises_disponibles": {
+		"description": "Códigos de países (2 letras) donde la publicación está disponible",
+		"type": "array",
+		"items": {"type": "string", "pattern": "^[A-Z]{2}$"},
+		"minItems": 1,
+		"uniqueItems": true
+		},
+	   
+	  "descarga": {
+		"description": "Información del archivo descargable",
+		"type": "object",
+		"properties": {
+          "url": {
+			"description": "URI del recurso binario descargable",
+			"type": "string",
+			"format": "uri-reference"
+			},
+		  "formato": {
+			"description": "Formato del fichero",
+			"type": "string",
+			"enum": ["PDF", "EPUB"]
+			}
+		  },
       "required": ["url", "formato"],
       "additionalProperties": false
-    }
+		},	
+
+	  "id_publicacion": {
+		"description": "Identificador único de la publicación",
+		"type": "string",
+		"pattern": "^PUB-[0-9]{6}$"
+	    },
+		
+	  "tipo": {
+		"description": "Tipo de la publicación según la frecuencia con la que se publique",
+		"type": "string",
+		"enum": ["publicacion_diaria", "publicacion_semanal", "publicacion_mensual", "publicacion_especial"]
+		}
   },
-  "required": [
-    "id_publicacion",
-    "tipo",
-    "ficha",
-    "paginas",
-    "precio",
-    "disponible_tarifa_plana",
-    "fecha_subida",
-    "paises_disponibles",
-    "descarga"
-  ],
+  "required": ["ficha", "paginas", "precio", "disponible_tarifa_plana", "id_publicacion", "tipo", "fecha_subida", "paises_disponibles", "descarga"],
   "additionalProperties": false
 }
