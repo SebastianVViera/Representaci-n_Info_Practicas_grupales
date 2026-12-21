@@ -16,7 +16,6 @@
       "enum": [
         "consulta",
         "descarga",
-        "compra_publicacion",
         "contratacion_suscripcion",
         "pago_suscripcion",
         "cancelacion_suscripcion"
