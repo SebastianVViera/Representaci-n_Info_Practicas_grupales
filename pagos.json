@@ -13,7 +13,7 @@
       "pattern": "^[a-zA-Z0-9]{4}$"
     },
     "id_usuario": {
-      "type": "string",
+      "type": "string"
     },
     "importe": {
       "type": "number",
