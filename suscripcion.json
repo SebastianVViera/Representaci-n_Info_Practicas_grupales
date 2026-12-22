@@ -1,21 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Suscripcion",
-  "description": "Esquema de una suscripción contratada por un usuario en el kiosco digital",
+  "description": "Suscripción a una revista o a un periódico",
   "type": "object",
   "properties": {
     "id_suscripcion": {
-      "description": "Identificador alfanumérico único de la suscripción",
+      "description": "Identificador numérico único de la Suscripción",
       "type": "string",
       "pattern": "^[a-zA-Z0-9]{4}$"
     },
     "id_usuario": {
-      "description": "Identificador del usuario titular de la suscripción",
+      "description": "Identificador del usuario que contrata de la suscripción",
       "type": "string",
       "pattern": "^U[0-9]{5}[A-Z]$"
     },
     "tipo_plan": {
-      "description": "Modalidad de suscripción según periodicidad y alcance",
+      "description": "Modalidad de suscripción",
       "type": "string",
       "enum": [
         "anual_basico",
@@ -25,12 +25,12 @@
       ]
     },
     "precio_mensual": {
-      "description": "Coste mensual pactado para la suscripción (máximo 2 decimales)",
+      "description": "Coste mensual de la suscripción",
       "type": "number",
       "exclusiveMinimum": 0
     },
     "categorias_incluidas": {
-      "description": "Categorías temáticas incluidas en la suscripción (opcional)",
+      "description": "Categorías temáticas incluidas en la suscripción",
       "type": "array",
       "items": {
         "type": "string",
@@ -54,13 +54,13 @@
       "type": "boolean"
     },
     "limite_dispositivos": {
-      "description": "Número máximo de dispositivos sincronizados simultáneamente",
+      "description": "Número máximo de dispositivos",
       "type": "integer",
       "minimum": 1,
       "maximum": 10
     },
     "estado": {
-      "description": "Estado del ciclo de vida de la suscripción",
+      "description": "Estado de la suscripción",
       "type": "string",
       "enum": [
         "pendiente_pago",
