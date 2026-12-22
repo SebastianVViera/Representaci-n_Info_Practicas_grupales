@@ -11,8 +11,7 @@
     },
     "id_usuario": {
       "description": "Identificador del usuario que contrata de la suscripción",
-      "type": "string",
-      "pattern": "^U[0-9]{5}[A-Z]$"
+      "type": "string"
     },
     "tipo_plan": {
       "description": "Modalidad de suscripción",
